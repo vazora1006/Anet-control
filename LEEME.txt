@@ -1,0 +1,15 @@
+VAZORA ONE — PÁGINA DE DESCARGA
+
+CONTENIDO
+- index.html: página web de descarga.
+- VAZORA-ONE-INSTALAR-Y-INICIAR.zip: paquete descargable del programa.
+
+PUBLICAR EN GITHUB PAGES
+1. Crea un repositorio nuevo en GitHub.
+2. Sube index.html y VAZORA-ONE-INSTALAR-Y-INICIAR.zip juntos, en la raíz del repositorio.
+3. En Settings > Pages, configura Deploy from a branch.
+4. Selecciona la rama main y la carpeta /(root), y guarda.
+5. Abre la URL que GitHub Pages te proporcione.
+
+IMPORTANTE
+No cambies el nombre del ZIP sin actualizar también los dos enlaces de descarga de index.html.
