@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANET-CONTROL | Descarga</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#080d16;color:#e8eef8;font-family:Segoe UI,Arial,sans-serif;padding:24px}.panel{width:min(560px,100%);padding:38px;border:1px solid #26364d;border-radius:18px;background:linear-gradient(145deg,#111c2d,#0c1421);box-shadow:0 24px 80px #0008}small{color:#63d5c4;letter-spacing:.18em;font-weight:700}.mark{font-size:38px;font-weight:800;letter-spacing:-2px;margin:12px 0}.mark span{color:#63d5c4}.desc{color:#aab8ca;line-height:1.6}.info{margin:24px 0;padding:15px;border-radius:10px;background:#0a1220;border:1px solid #25364d;color:#c5d1df;font-size:14px}.info b{color:#fff}.btn{width:100%;border:0;border-radius:10px;padding:16px 18px;background:#63d5c4;color:#07131a;font-size:16px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.6;cursor:wait}.fallback{display:block;text-align:center;margin-top:16px;color:#8fa5bd;font-size:13px}.status{min-height:24px;margin-top:18px;color:#63d5c4;font-size:14px;line-height:1.5}.foot{margin-top:26px;color:#63758c;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<main class="panel">
+<small>VAZORA · UTILIDAD DE INSTALACIÓN</small>
+<div class="mark">ANET<span>-CONTROL</span></div>
+<p class="desc">Descarga el proyecto y crea su carpeta directamente en tu Escritorio.</p>
+<div class="info"><b>Carpeta que se creará</b><br>Escritorio / ANET-CONTROL - copia<br><br><b>Contenido</b><br>Archivos del proyecto, configuración y scripts incluidos en el ZIP.</div>
+<button class="btn" id="install">INSTALAR EN EL ESCRITORIO</button>
+<a class="fallback" href="site_files/proyecto.zip" download="ANET-CONTROL.zip">Descargar ZIP manualmente</a>
+<div class="status" id="status" role="status"></div>
+<div class="foot">Joel Vázquez · ANET-CONTROL</div>
+</main>
+<script>
+const btn=document.getElementById('install'),status=document.getElementById('status');
+btn.addEventListener('click',async()=>{
+ if(!('showDirectoryPicker' in window)){status.textContent='Este navegador no permite crear carpetas directamente. Usa “Descargar ZIP manualmente” y extrae el archivo en el Escritorio.';return;}
+ btn.disabled=true;status.textContent='Selecciona la carpeta Escritorio en la ventana del navegador…';
+ try{
+  const desktop=await window.showDirectoryPicker({id:'anet-control-desktop',mode:'readwrite'});
+  status.textContent='Descargando los archivos…';
+  const response=await fetch('site_files/proyecto.zip');if(!response.ok)throw new Error('No se pudo obtener el ZIP.');
+  const blob=await response.blob();
+  if(!window.JSZip){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('No se pudo cargar el extractor ZIP.'));document.head.appendChild(s);});}
+  const zip=await JSZip.loadAsync(blob);const folder=await desktop.getDirectoryHandle('ANET-CONTROL - copia',{create:true});
+  const files=Object.values(zip.files).filter(f=>!f.dir);let done=0;
+  for(const entry of files){
+   const parts=entry.name.split('/').filter(Boolean);if(parts[0]==='ANET-CONTROL - copia')parts.shift();if(!parts.length)continue;
+   let dir=folder;for(const part of parts.slice(0,-1))dir=await dir.getDirectoryHandle(part,{create:true});
+   const handle=await dir.getFileHandle(parts.at(-1),{create:true});const writable=await handle.createWritable();await writable.write(await entry.async('uint8array'));await writable.close();
+   done++;status.textContent=`Copiando archivos… ${done} de ${files.length}`;
+  }
+  status.textContent='Listo. La carpeta ANET-CONTROL - copia ya está en el Escritorio.';
+ }catch(e){if(e.name==='AbortError')status.textContent='Operación cancelada. No se creó ninguna carpeta.';else status.textContent='No se pudo completar: '+e.message;}
+ finally{btn.disabled=false;}
+});
+</script>
+</body></html>
