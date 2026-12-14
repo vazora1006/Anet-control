@@ -1,5 +1,43 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANET-CONTROL</title></head>
-<body><p>Preparando la descarga de ANET-CONTROL…</p><p>Se descargará un instalador de PowerShell. Ejecútalo para crear la carpeta descomprimida en tu Escritorio.</p>
-<a id="download" href="Instalar-ANET-CONTROL.ps1" download="Instalar-ANET-CONTROL.ps1">Descargar instalador</a>
-<script>window.addEventListener('load',()=>{document.getElementById('download').click();});</script></body></html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<meta name="description" content="VAZORA ONE: panel portable de diagnóstico y control para ANET A8 y Windows.">
+<title>VAZORA ONE | Panel portable</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#17232d;--line:#2b3a46;--text:#edf2f5;--muted:#a9b6c0;--accent:#d6a85f;--accent2:#f0c982}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#263746 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{width:min(900px,calc(100% - 36px));margin:0 auto;padding:72px 0 48px}.brand{letter-spacing:.22em;color:var(--accent2);font-size:13px;font-weight:700}.hero{padding:42px 0 30px}h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:14px 0 18px;letter-spacing:-.055em}h1 span{color:var(--accent)}.lead{max-width:650px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.btn{display:inline-block;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:700}.primary{background:var(--accent);color:#171b1f}.secondary{border:1px solid var(--line);color:var(--text)}.panel{background:linear-gradient(145deg,#1b2934,#141e27);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.item{padding:18px;border:1px solid var(--line);border-radius:12px;background:#14202a}.item strong{display:block;margin-bottom:5px}.muted{color:var(--muted)}h2{font-size:23px;margin:0 0 14px}ol{padding-left:22px}.tag{display:inline-block;color:var(--accent2);border:1px solid #665234;border-radius:99px;padding:3px 9px;font-size:12px}footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px}code{color:var(--accent2)}@media(max-width:600px){main{padding-top:42px}.hero{padding-top:30px}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">VAZORA / HARDWARE + SOFTWARE</div>
+<section class="hero">
+<span class="tag">EDICIÓN PORTABLE · PRUEBA</span>
+<h1>VAZORA <span>ONE</span></h1>
+<p class="lead">Convierte la ANET A8 en una interfaz física para consultar, diagnosticar y controlar funciones de una computadora Windows desde su pantalla y sus botones.</p>
+<div class="actions"><a class="btn primary" href="VAZORA-ONE-PORTABLE.zip" download>Descargar VAZORA ONE</a><a class="btn secondary" href="#uso">Cómo ejecutarlo</a></div>
+<p class="muted">Diseñado por Joel Vázquez · Compatible con ANET A8 y Windows 10/11.</p>
+</section>
+<section class="panel grid">
+<div class="item"><strong>Diagnóstico</strong><span class="muted">CPU, RAM, discos, GPU, batería, Windows y dispositivos.</span></div>
+<div class="item"><strong>Conectividad</strong><span class="muted">Red local, Wi-Fi, USB, puertos COM y conexiones.</span></div>
+<div class="item"><strong>Mantenimiento</strong><span class="muted">Herramientas de revisión y mantenimiento con confirmaciones.</span></div>
+<div class="item"><strong>Control físico</strong><span class="muted">Navegación desde los botones de la ANET A8.</span></div>
+</section>
+<section class="panel" id="uso">
+<h2>Cómo ejecutarlo</h2>
+<ol><li>Descarga el paquete y extrae la carpeta <code>VAZORA-ONE</code>.</li><li>Conecta la ANET A8 al equipo mediante un cable USB de datos.</li><li>Abre <code>INICIAR.bat</code>.</li><li>Usa los botones físicos de la impresora para navegar por el panel.</li></ol>
+<p class="muted">No requiere instalación ni deja un monitor permanente en Windows. La primera edición utiliza PowerShell integrado en Windows; todavía no es un EXE nativo.</p>
+</section>
+<section class="panel">
+<h2>Requisitos y seguridad</h2>
+<ul><li>Windows 10 u 11 y controlador CH340 funcional.</li><li>La placa debe tener cargado el firmware VAZORA ONE y comunicarse a 115200 baudios.</li><li>Algunas funciones requieren confirmación o permisos de administrador.</li><li>La página descarga el programa; por seguridad, el navegador no puede ejecutarlo directamente.</li></ul>
+</section>
+<footer>VAZORA ONE · Herramienta portable para ANET A8 · Distribución de prueba. La microSD interna de la impresora no funciona como unidad USB de Windows mediante el CH340.</footer>
+</main>
+</body>
+</html>

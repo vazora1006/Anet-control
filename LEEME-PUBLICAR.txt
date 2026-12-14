@@ -1,0 +1,6 @@
+PAGINA WEB VAZORA ONE
+
+Esta carpeta contiene index.html y el paquete VAZORA-ONE-PORTABLE.zip.
+Para publicarla en GitHub Pages, sube ambos archivos al repositorio y activa Pages desde la rama/carpeta que uses.
+La descarga del boton funciona porque el ZIP esta en la misma carpeta que index.html.
+La pagina no ejecuta programas en el navegador: el usuario descarga, extrae y abre INICIAR.bat en Windows.
